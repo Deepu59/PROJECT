@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-white">
       {/* Top banner */}
-      <section className="bg-sky-100">
+      <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20">
           <h1 className="text-6xl font-extrabold tracking-tight text-slate-900">
             Contact
@@ -83,7 +83,7 @@ export default function Contact() {
           <div className="space-y-5">
             <InfoCard title="Email">
               <a
-                className="font-semibold text-sky-700 hover:underline"
+                className="font-semibold text-blue-700 hover:underline"
                 href="mailto:dc7090210@gmail.com"
               >
                 dc7090210@gmail.com
@@ -192,7 +192,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700"
+                className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-700"
               >
                 Send message
               </button>

@@ -36,6 +36,7 @@ export default function Signup() {
   const [confirm, setConfirm] = useState("");
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   // If already logged in, redirect
   useEffect(() => {
@@ -49,16 +50,17 @@ export default function Signup() {
     e.preventDefault();
 
     if (password !== confirm) {
-      alert("Password र Confirm Password मिलेन");
+      setError("Passwords do not match.");
       return;
     }
     if (password.length < 6) {
-      alert("Password कम्तीमा 6 characters हुनुपर्छ");
+      setError("Password must be at least 6 characters.");
       return;
     }
 
     try {
       setLoading(true);
+      setError("");
 
       const cred = await createUserWithEmailAndPassword(auth, email, password);
 
@@ -74,16 +76,18 @@ export default function Signup() {
       navigate("/dashboard", { replace: true });
     } catch (err) {
       console.error(err.code, err.message);
-      alert(err.code); // auth/email-already-in-use, auth/invalid-email, auth/weak-password
+      setError(err.code === "auth/email-already-in-use"
+        ? "An account already exists for this email."
+        : "Unable to create your account. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-sky-200/70">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-        <div className="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5">
+    <div className="min-h-[calc(100vh-145px)] bg-slate-50">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14 lg:px-8">
+        <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,0.45)]">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* LEFT */}
             <div className="p-8 sm:p-12">
@@ -91,10 +95,15 @@ export default function Signup() {
                 Create Account
               </h1>
               <p className="mt-2 text-slate-500">
-                Sign up using Email & Password.
+                Create your free StudyFlow account.
               </p>
 
               <form onSubmit={onSubmit} className="mt-10 space-y-6">
+                {error ? (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
+                    {error}
+                  </div>
+                ) : null}
                 <div>
                   <Label>Full Name (optional)</Label>
                   <TextInput
@@ -152,7 +161,7 @@ export default function Signup() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-60"
+                  className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-700 disabled:opacity-60"
                 >
                   {loading ? "Creating..." : "Create Account"}
                 </button>

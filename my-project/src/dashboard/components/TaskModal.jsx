@@ -25,6 +25,7 @@ export default function TaskModal({ open, onClose, onSave, task, defaultDate }) 
 
   useEffect(() => {
     if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm({
       title: task?.title || "",
       notes: task?.notes || "",

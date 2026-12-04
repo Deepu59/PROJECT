@@ -19,7 +19,7 @@ export default function TopBar({
       className="
         sticky top-0 z-10
         border-b border-sky-200
-        bg-sky-50/90 backdrop-blur
+        bg-white/90 backdrop-blur
         px-4 py-3
         dark:border-slate-700
         dark:bg-slate-900/90

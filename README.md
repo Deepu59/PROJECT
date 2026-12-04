@@ -1,29 +1,58 @@
-# Task Scheduler (Student Productivity Tool)
+# StudyFlow
 
-A React + Tailwind web app with public pages (Home/About/Contact) and Google Login via Firebase.
-After logging in, users access a private Dashboard for task scheduling (in progress).
-
-🔗 Live: https://my-project-a4613.web.app
+StudyFlow is a modern student productivity workspace for planning classes,
+assignments, study sessions, and personal tasks in one place.
 
 ## Features
-- Responsive UI (Tailwind CSS)
-- Public pages: Home / About / Contact
-- Google Sign-In (Firebase Authentication)
-- Protected Dashboard route (logged-in users only)
-- Logout
 
-## Tech Stack
-React (Vite), Tailwind CSS, React Router, Firebase Auth, Firebase Hosting
+- Firebase email/password and Google authentication
+- Protected dashboard routes
+- Monthly calendar and date-based task planning
+- Task categories and priority levels
+- Search, completion tracking, editing, and deletion
+- Focus countdown timer
+- Monthly productivity summary
+- Light and dark dashboard themes
+- Responsive public and account pages
 
-## Run Locally
-\`\`\`
+## Technology
+
+- React 19
+- Vite 7
+- Tailwind CSS 4
+- React Router
+- Firebase Authentication
+- date-fns
+
+## Local development
+
+Requirements: Node.js 20 or newer.
+
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
-## Status
-Dashboard task-scheduling features are still in progress.
+The Vite development server will print the local URL, typically
+`http://localhost:5173`.
 
-## What I learned
-Firebase Authentication integration, protected routing in React, and structuring a
-multi-page app with Vite.
+## Available scripts
+
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run preview  # Preview the production build
+npm run lint     # Run ESLint
+```
+
+## Firebase setup
+
+Create a Firebase web app and enable Email/Password and Google providers.
+Update `src/lib/firebase.js` with the project's Firebase configuration.
+
+For local testing, task data is stored in browser `localStorage`, separated
+by authenticated user ID.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

@@ -6,8 +6,8 @@ import { auth } from "../lib/firebase";
 import logo from "../pages/home/logo_png.png";
 
 const navLink = ({ isActive }) =>
-  (isActive ? "text-sky-700" : "text-slate-700") +
-  " text-sm font-semibold hover:text-sky-700";
+  (isActive ? "text-blue-600" : "text-slate-600") +
+  " relative text-sm font-semibold transition hover:text-slate-950";
 
 export default function SiteNavbar() {
   const navigate = useNavigate();
@@ -30,19 +30,19 @@ export default function SiteNavbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sky-200 bg-sky-100/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 lg:px-8">
         {/* Logo */}
         <NavLink to="/" className="flex items-center gap-2">
           <img
             src={logo}
             alt="MyStudyLife"
-            className="h-15 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
         </NavLink>
 
         {/* Links (public always) */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-8 md:flex">
           <NavLink to="/" className={navLink}>Home</NavLink>
           <NavLink to="/about" className={navLink}>About</NavLink>
           <NavLink to="/contact" className={navLink}>Contact</NavLink>
@@ -61,15 +61,15 @@ export default function SiteNavbar() {
             <>
               {/* If you don't have a separate signup page, point Sign Up to /login */}
               <Link
-                to="/login"
-                className="rounded-full bg-sky-600 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+                to="/signup"
+                className="hidden rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-600 sm:inline-flex"
               >
                 Sign Up
               </Link>
 
               <Link
                 to="/login"
-                className="rounded-full border border-sky-600 px-5 py-2 text-sm font-semibold text-sky-700 hover:bg-white/60"
+                className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
               >
                 Log in
               </Link>

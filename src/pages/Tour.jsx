@@ -146,7 +146,7 @@ export default function Tour() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Top hero header like “Tour” */}
-      <section className="bg-sky-100">
+      <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <h1 className="text-6xl font-extrabold tracking-tight text-slate-800">
             Tour
@@ -159,7 +159,7 @@ export default function Tour() {
         <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-5xl font-extrabold leading-tight text-slate-800 md:text-6xl">
             <span className="text-slate-800">How to use our</span>{" "}
-            <span className="text-sky-700">
+            <span className="text-blue-600">
               daily school planner and schedule maker
             </span>
           </h2>
