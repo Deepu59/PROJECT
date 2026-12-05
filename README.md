@@ -48,7 +48,10 @@ npm run lint     # Run ESLint
 ## Firebase setup
 
 Create a Firebase web app and enable Email/Password and Google providers.
-Update `src/lib/firebase.js` with the project's Firebase configuration.
+Copy `.env.example` to `.env` and fill in the Firebase web app values. The
+configuration is exposed to the browser, so it is not a place for secrets.
+Restrict authorized domains in Firebase Authentication, and make sure any
+Firestore or Storage rules limit access to each user's own data.
 
 For local testing, task data is stored in browser `localStorage`, separated
 by authenticated user ID.
