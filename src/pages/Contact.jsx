@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-white">
       {/* Top banner */}
-      <section className="border-b border-slate-200 bg-white">
+      <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20">
           <h1 className="text-6xl font-extrabold tracking-tight text-slate-900">
             Contact
