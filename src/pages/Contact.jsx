@@ -1,5 +1,4 @@
 import { useState } from "react";
-import mapImg from "./contact/map.png"; // ✅ map location: src/pages/contact/map.png
 
 function Input({ label, ...props }) {
   return (
@@ -127,21 +126,23 @@ export default function Contact() {
               </div>
             </InfoCard>
 
-            {/* Map image */}
+            {/* Location map */}
             <div className="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-100">
-              <div className="text-sm font-semibold text-slate-700">Map</div>
+              <div className="text-sm font-semibold text-slate-700">
+                Nepalgunj Location
+              </div>
 
               <div className="mt-3 overflow-hidden rounded-xl ring-1 ring-slate-200">
-                <img
-                  src={mapImg}
-                  alt="Map"
-                  className="aspect-[16/9] w-full object-cover"
+                <iframe
+                  title="Map of Nepalgunj, Nepal"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=81.5500%2C27.9800%2C81.6800%2C28.1200&amp;layer=mapnik&amp;marker=28.0500%2C81.6150"
+                  className="aspect-[16/9] w-full border-0"
                   loading="lazy"
                 />
               </div>
 
               <div className="mt-2 text-sm text-slate-500">
-                Our location (image placeholder).
+                Nepalgunj, Banke, Nepal
               </div>
             </div>
           </div>
