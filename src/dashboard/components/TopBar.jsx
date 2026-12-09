@@ -75,9 +75,19 @@ export default function TopBar({
           )}
 
           {/* Theme toggle */}
-          <button onClick={toggleTheme}>
-  {theme === "light" ? " Dark Mode" : "Light Mode"}
-</button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={theme === "dark"}
+            className="
+              rounded-xl border border-slate-200 bg-white px-3 py-2
+              text-xs font-semibold text-slate-700 transition hover:bg-slate-100
+              dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+              dark:hover:bg-slate-700
+            "
+          >
+            {theme === "light" ? "Dark mode" : "Light mode"}
+          </button>
 
           {/* User */}
           <div className="ml-1 flex items-center gap-2">

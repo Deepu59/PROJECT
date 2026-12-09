@@ -14,7 +14,14 @@ export default function Sidebar({ active, setActive }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 md:grid-cols-1">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
+        <button
+          className={`${itemBase} ${active === "overview" ? itemActive : itemInactive}`}
+          onClick={() => setActive("overview")}
+        >
+          <span className="h-2 w-2 rounded-full bg-cyan-500" /> Overview
+        </button>
+
         <button
           className={`${itemBase} ${active === "tasks" ? itemActive : itemInactive}`}
           onClick={() => setActive("tasks")}

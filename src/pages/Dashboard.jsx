@@ -8,13 +8,14 @@ import CalendarMonth from "../dashboard/components/CalendarMonth";
 import TaskPanel from "../dashboard/components/TaskPanel";
 import TimerPanel from "../dashboard/components/TimerPanel";
 import MonthlySummary from "../dashboard/components/MonthlySummary";
+import DashboardOverview from "../dashboard/components/DashboardOverview";
 
 import { useUserStorage } from "../dashboard/hooks/useUserStorage";
 import { useTheme } from "../dashboard/hooks/useTheme";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
-  const [active, setActive] = useState("tasks");
+  const [active, setActive] = useState("overview");
 
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [monthDate, setMonthDate] = useState(new Date());
@@ -83,6 +84,21 @@ export default function Dashboard() {
           />
 
           <div className="p-4">
+            {active === "overview" ? (
+              <DashboardOverview
+                user={user}
+                tasks={tasks}
+                onOpenTasks={() => setActive("tasks")}
+                onOpenTimer={() => setActive("timer")}
+                onOpenSummary={() => setActive("summary")}
+                onSelectTask={(date) => {
+                  setSelectedDate(date);
+                  setMonthDate(date);
+                  setActive("tasks");
+                }}
+              />
+            ) : null}
+
             {active === "tasks" ? (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <CalendarMonth

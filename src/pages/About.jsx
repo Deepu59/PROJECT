@@ -1,79 +1,37 @@
+import { Link } from "react-router-dom";
 import problemImg from "./about/problem.png";
 import solutionImg from "./about/solution.png";
 import diversityImg from "./about/diversity.png";
-function Kicker({ children }) {
-  return (
-    <div className="text-sm font-extrabold uppercase tracking-widest text-slate-800">
-      {children}
-    </div>
-  );
-}
 
-function CollageLeft({ src, alt = "" }) {
-  return (
-    <div className="mx-auto w-full max-w-xl">
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-auto object-contain"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  );
-}
+const principles = [
+  {
+    number: "01",
+    title: "Clarity over clutter",
+    text: "A useful plan should make the next step easier to see, not add more noise.",
+  },
+  {
+    number: "02",
+    title: "Progress at your pace",
+    text: "Build a routine that works for your real life, one focused session at a time.",
+  },
+  {
+    number: "03",
+    title: "Room for everyone",
+    text: "We believe every student deserves tools that help them feel capable and included.",
+  },
+];
 
-function CollageRight({ src, alt = "" }) {
+function StorySection({ eyebrow, title, text, image, alt, reverse = false }) {
   return (
-    <div className="mx-auto w-full max-w-xl">
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-auto object-contain"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  );
-}
-
-function Stat({ title, sub }) {
-  return (
-    <div className="flex items-start gap-3">
-      <div className="mt-1 h-9 w-9 rounded-xl bg-slate-100 ring-1 ring-slate-200" />
-      <div>
-        <div className="text-lg font-semibold text-slate-800">{title}</div>
-        {sub ? <div className="text-sm text-slate-500">{sub}</div> : null}
-      </div>
-    </div>
-  );
-}
-
-function WaveQuote() {
-  return (
-    <section className="relative overflow-hidden bg-slate-50">
-      {/* wave on top */}
-      <svg
-        className="absolute left-0 top-0 w-full"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,0 L0,0 Z"
-          fill="white"
-        />
-      </svg>
-
-      <div className="mx-auto max-w-6xl px-4 py-20 text-center">
-        <div className="text-6xl font-extrabold text-cyan-400">“</div>
-        <p className="mx-auto mt-2 max-w-4xl text-2xl font-semibold leading-snug text-slate-800">
-          Education is a passport to freedom. Nothing can strip you of your education.
-        </p>
-        <div className="mt-6 text-lg font-semibold text-slate-800">
-          Gabriella Crick Lewis
+    <section className="py-14 sm:py-20">
+      <div className={`mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8 ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
+        <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 p-3 shadow-sm">
+          <img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full rounded-[20px] object-contain" />
         </div>
-        <div className="mt-1 text-sm text-slate-600">
-          Co‑Founder and Director of Innovation and Strategy
+        <div className="max-w-xl">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">{eyebrow}</p>
+          <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl">{title}</h2>
+          <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">{text}</p>
         </div>
       </div>
     </section>
@@ -82,90 +40,80 @@ function WaveQuote() {
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Top banner */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-20">
-          <h1 className="text-6xl font-extrabold tracking-tight text-slate-900">
-            About
+    <main>
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        <div className="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-blue-500/20 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-300">About StudyFlow</p>
+          <h1 className="mt-5 max-w-4xl text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+            Helping students make space for the work that matters.
           </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+            StudyFlow brings your tasks, schedule, and focus time into one simple workspace—so you can spend less energy keeping track and more time learning.
+          </p>
         </div>
       </section>
 
-      {/* Problem */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 lg:grid-cols-2">
-          <CollageLeft src={problemImg} alt="Problem collage" />
+      <StorySection
+        eyebrow="The challenge"
+        title="A busy semester is hard to hold in your head."
+        text="Classes, assignments, personal plans, and deadlines compete for attention. When everything lives in a different place, it is easy to lose sight of what needs your focus next."
+        image={problemImg}
+        alt="Illustration representing the challenges of staying organized"
+      />
 
-          <div>
-            <Kicker>THE PROBLEM.</Kicker>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-slate-900">
-              lack of organisation 🤝 poor productivity
-            </h2>
+      <StorySection
+        eyebrow="Our approach"
+        title="Turn a long list into a plan you can follow."
+        text="StudyFlow connects a monthly calendar with day-by-day tasks, priorities, and a focus timer. Plan ahead, work through one next step, and review your progress when you need a reset."
+        image={solutionImg}
+        alt="Illustration representing a more organized study routine"
+        reverse
+      />
 
-            <p className="mt-4 text-lg text-slate-600">
-              Students across the world are facing a major barrier to academic success:
-            </p>
-
-            <ol className="mt-4 list-decimal space-y-2 pl-6 text-lg text-slate-700">
-              <li>Their lack of organisation is hindering their productivity.</li>
-              <li>
-                As a result, their input ≠ output. Student efficiency needs
-                revolutionizing.
-              </li>
-            </ol>
-
-            <p className="mt-6 text-lg text-slate-700">
-              We are on a mission to solve this 🚀
-            </p>
+      <section className="bg-slate-50 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">What guides us</p>
+            <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Productivity should feel supportive.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {principles.map((item) => (
+              <article key={item.number} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-xs font-black text-blue-700">{item.number}</span>
+                <h3 className="mt-5 text-lg font-bold text-slate-950">{item.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Solution (flip) */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 lg:grid-cols-2">
-          <div>
-            <Kicker>THE SOLUTION.</Kicker>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-slate-900">
-              boosting academic performance through the power of organisation ⚡
-            </h2>
-            <p className="mt-5 text-lg leading-8 text-slate-600">
-              With better organisation comes increased productivity. Productive and efficient
-              work frees up time and gives students the freedom to focus on what matters.
+      <section className="py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Built with belonging in mind</p>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl">Different students. Different ways to thrive.</h2>
+            <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
+              We want StudyFlow to be a welcoming tool for students with different backgrounds, routines, and goals. A good planner should adapt to your life—not the other way around.
             </p>
+            <Link to="/contact" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-800">
+              Share your feedback <span aria-hidden="true">→</span>
+            </Link>
           </div>
-
-          <CollageRight src={solutionImg} alt="Solution collage" />
-        </div>
-      </section>
-
-      {/* Diversity (like your screenshot) */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 lg:grid-cols-2">
-          <CollageLeft src={diversityImg} alt="Diversity collage" />
-
-          <div>
-            <h2 className="text-4xl font-extrabold text-slate-900">
-              the power of diversity 🌍
-            </h2>
-            <p className="mt-5 text-lg leading-8 text-slate-600">
-              We are committed to integrating diversity, equity, inclusion, and a sense of
-              belonging into every aspect of our product and our team’s practices.
-            </p>
-
-            <a
-              href="#"
-              className="mt-6 inline-flex items-center gap-3 text-lg font-semibold text-cyan-500 hover:text-cyan-600"
-            >
-              learn more <span aria-hidden>→</span>
-            </a>
+          <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 p-3 shadow-sm">
+            <img src={diversityImg} alt="Illustration celebrating diversity and belonging" loading="lazy" decoding="async" className="h-full w-full rounded-[20px] object-contain" />
           </div>
         </div>
       </section>
 
-      {/* Quote with wave */}
-      <WaveQuote />
-    </div>
+      <section className="bg-blue-700 px-5 py-16 text-center text-white sm:py-20">
+        <p className="text-sm font-bold text-blue-100">Ready for a calmer study routine?</p>
+        <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">Start with one small plan.</h2>
+        <Link to="/signup" className="mt-7 inline-flex rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-50">
+          Create your free account
+        </Link>
+      </section>
+    </main>
   );
 }

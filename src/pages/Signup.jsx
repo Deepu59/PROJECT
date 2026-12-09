@@ -8,9 +8,9 @@ import {
   updateProfile,
 } from "firebase/auth";
 
-function Label({ children }) {
+function Label({ children, htmlFor }) {
   return (
-    <div className="mb-2 text-sm font-semibold text-slate-800">{children}</div>
+    <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-slate-800">{children}</label>
   );
 }
 
@@ -19,8 +19,8 @@ function TextInput({ className = "", ...props }) {
     <input
       {...props}
       className={[
-        "w-full rounded-xl bg-slate-100/70 px-4 py-3 outline-none ring-1 ring-slate-200 placeholder:text-slate-400",
-        "focus:bg-white focus:ring-2 focus:ring-sky-300",
+        "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none placeholder:text-slate-400",
+        "transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100",
         className,
       ].join(" ")}
     />
@@ -85,14 +85,15 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-145px)] bg-slate-50">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14 lg:px-8">
-        <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_24px_60px_-40px_rgba(15,23,42,0.45)]">
+    <main className="min-h-[calc(100vh-145px)] bg-slate-50">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8">
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_80px_-40px_rgba(15,23,42,0.35)]">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* LEFT */}
-            <div className="p-8 sm:p-12">
-              <h1 className="text-3xl font-extrabold text-slate-900">
-                Create Account
+            <div className="p-7 sm:p-10 lg:p-14">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-700">Get started</p>
+              <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+                Create your account
               </h1>
               <p className="mt-2 text-slate-500">
                 Create your free StudyFlow account.
@@ -100,38 +101,44 @@ export default function Signup() {
 
               <form onSubmit={onSubmit} className="mt-10 space-y-6">
                 {error ? (
-                  <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
+                  <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
                     {error}
                   </div>
                 ) : null}
                 <div>
-                  <Label>Full Name (optional)</Label>
+                  <Label htmlFor="signup-name">Full Name (optional)</Label>
                   <TextInput
+                    id="signup-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
+                    autoComplete="name"
                   />
                 </div>
 
                 <div>
-                  <Label>Email</Label>
+                  <Label htmlFor="signup-email">Email</Label>
                   <TextInput
+                    id="signup-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
+                    autoComplete="email"
                     required
                   />
                 </div>
 
                 <div>
-                  <Label>Password</Label>
+                  <Label htmlFor="signup-password">Password</Label>
                   <div className="relative">
                     <TextInput
+                      id="signup-password"
                       type={show ? "text" : "password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min 6 characters"
+                      autoComplete="new-password"
                       required
                       className="pr-12"
                     />
@@ -148,12 +155,14 @@ export default function Signup() {
                 </div>
 
                 <div>
-                  <Label>Confirm Password</Label>
+                  <Label htmlFor="signup-confirm-password">Confirm Password</Label>
                   <TextInput
+                    id="signup-confirm-password"
                     type={show ? "text" : "password"}
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
                     placeholder="Re-enter password"
+                    autoComplete="new-password"
                     required
                   />
                 </div>
@@ -180,17 +189,24 @@ export default function Signup() {
 
             {/* RIGHT */}
             <div className="relative hidden lg:block">
-              <div className="h-full w-full bg-gradient-to-br from-blue-700 via-sky-600 to-sky-400 p-12 text-white">
-                <div className="text-sm/6 text-white/85">
-                  Create your account to manage tasks.
+              <div className="relative flex h-full min-h-[620px] flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 p-10 text-white lg:p-12">
+                <div className="absolute -right-24 -top-20 h-80 w-80 rounded-full border-[48px] border-white/10" />
+                <div className="relative">
+                  <div className="text-sm font-bold text-blue-200">A calmer way to study</div>
+                  <h2 className="mt-6 max-w-md text-4xl font-black leading-tight tracking-tight">Give your goals a plan—and your plan some focus.</h2>
                 </div>
-
-                <h2 className="mt-8 text-center text-4xl font-extrabold leading-tight">
-                  Stay organized. Stay productive.
-                </h2>
-
-                <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                  <div className="h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+                <div className="relative rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+                  <div className="flex items-center justify-between text-sm font-bold">
+                    <span>This week</span><span className="text-blue-200">StudyFlow</span>
+                  </div>
+                  <div className="mt-5 space-y-3">
+                    {["Plan assignments", "Focus on one task", "Review your progress"].map((item, index) => (
+                      <div key={item} className="flex items-center gap-3 text-sm text-blue-50">
+                        <span className={`grid h-6 w-6 place-items-center rounded-full text-xs ${index === 0 ? "bg-blue-400 text-white" : "bg-white/15 text-blue-100"}`}>{index === 0 ? "✓" : index + 1}</span>
+                        {item}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -198,6 +214,6 @@ export default function Signup() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

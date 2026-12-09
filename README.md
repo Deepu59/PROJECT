@@ -5,12 +5,13 @@ assignments, study sessions, and personal tasks in one place.
 
 ## Features
 
-- Firebase email/password and Google authentication
+- Firebase email/password and Google authentication, including password reset
 - Protected dashboard routes
+- Dashboard overview with daily progress, overdue tasks, and upcoming schedule
 - Monthly calendar and date-based task planning
 - Task categories and priority levels
 - Search, completion tracking, editing, and deletion
-- Focus countdown timer
+- Focus countdown timer with quick 25- and 50-minute presets
 - Monthly productivity summary
 - Light and dark dashboard themes
 - Responsive public and account pages

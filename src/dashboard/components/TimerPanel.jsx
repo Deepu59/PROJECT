@@ -5,8 +5,8 @@ function pad(n) {
 }
 
 export default function TimerPanel() {
-  const [minutes, setMinutes] = useState(10);
-  const [secondsLeft, setSecondsLeft] = useState(10 * 60);
+  const [minutes, setMinutes] = useState(25);
+  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
@@ -33,10 +33,10 @@ export default function TimerPanel() {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
       <div className="text-lg font-bold text-slate-900 dark:text-slate-100">
-        Gym Timer
+        Focus timer
       </div>
       <div className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        Simple countdown timer.
+        Set aside time for one task and stay with it.
       </div>
 
       <div className="mt-6 text-center text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white">
@@ -44,8 +44,27 @@ export default function TimerPanel() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        {[25, 50].map((preset) => (
+          <button
+            key={preset}
+            type="button"
+            onClick={() => {
+              setRunning(false);
+              setMinutes(preset);
+              setSecondsLeft(preset * 60);
+            }}
+            className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${
+              minutes === preset
+                ? "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300"
+                : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900"
+            }`}
+          >
+            {preset} min
+          </button>
+        ))}
+
         <label className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-          Minutes:
+          Custom:
         </label>
 
         <input
@@ -53,7 +72,12 @@ export default function TimerPanel() {
           min={1}
           max={180}
           value={minutes}
-          onChange={(e) => setMinutes(Number(e.target.value || 1))}
+          onChange={(e) => {
+            setRunning(false);
+            const value = Math.min(180, Math.max(1, Number(e.target.value) || 1));
+            setMinutes(value);
+            setSecondsLeft(value * 60);
+          }}
           className="w-24 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-950"
         />
 

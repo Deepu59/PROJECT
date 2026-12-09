@@ -1,273 +1,141 @@
-import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
-const SECTIONS = [
+const features = [
   {
-    id: "scheduling",
-    title: "Scheduling",
-    blocks: [
-      {
-        heading: "The dashboard.",
-        body: "Your dashboard lets you quickly see what next—classes, assignments, and upcoming events—so you always know where you need to be.",
-      },
-      {
-        heading: "All schedule types.",
-        body: "Daily, weekly, and monthly views help you plan short-term and long-term. Add times, dates, and keep everything organized.",
-      },
-    ],
+    id: "plan",
+    number: "01",
+    title: "See your month. Plan today.",
+    description: "Use the monthly calendar to spot busy days, jump to a date, and see how many tasks are already planned.",
+    detail: "Monthly calendar · Daily schedule · Date-based planning",
+    icon: "▦",
+    tone: "blue",
   },
   {
-    id: "tasks",
-    title: "Tasks",
-    blocks: [
-      {
-        heading: "Not just another to‑do list.",
-        body: "Tasks are connected to your schedule. Track due dates and prioritize work without losing context.",
-      },
-      {
-        heading: "Tasks, at a glance.",
-        body: "See your tasks clearly with status and progress. Know whats due soon and what can wait.",
-      },
-      {
-        heading: "Repeated tasks.",
-        body: "Set tasks to repeat automatically so you dont have to add the same work again and again.",
-      },
-    ],
+    id: "organize",
+    number: "02",
+    title: "Keep every task in context.",
+    description: "Add a due date, time, category, priority, and notes. Search your tasks and filter by the kind of work you need to do.",
+    detail: "Categories · Priorities · Search and filters",
+    icon: "✓",
+    tone: "violet",
   },
   {
-    id: "reminders",
-    title: "Reminders",
-    blocks: [
-      {
-        heading: "Never forget a thing",
-        body: "Enable reminders for classes, exams, and tasks. Get notified before something starts or before a deadline is due.",
-      },
-    ],
+    id: "focus",
+    number: "03",
+    title: "Make time for focused work.",
+    description: "Set a countdown for a study session, pause when you need to, and reset when it is time for another round.",
+    detail: "Adjustable countdown · Start · Pause · Reset",
+    icon: "◷",
+    tone: "amber",
+  },
+  {
+    id: "review",
+    number: "04",
+    title: "Notice the progress you make.",
+    description: "Review completed and remaining tasks for the month, with a breakdown by category and priority.",
+    detail: "Monthly totals · Completion count · Task breakdown",
+    icon: "↗",
+    tone: "emerald",
   },
 ];
 
-function Sidebar({ activeId }) {
-  const items = useMemo(
-    () => [
-      { id: "scheduling", label: "Scheduling", icon: BookIcon },
-      { id: "tasks", label: "Tasks", icon: ListIcon },
-      { id: "reminders", label: "Reminders", icon: ClockIcon },
-    ],
-    [],
-  );
+function FeatureCard({ feature, reverse }) {
+  const iconTones = {
+    blue: "bg-blue-100 text-blue-700",
+    violet: "bg-violet-100 text-violet-700",
+    amber: "bg-amber-100 text-amber-700",
+    emerald: "bg-emerald-100 text-emerald-700",
+  };
 
   return (
-    <aside className="hidden lg:block">
-      <div className="sticky top-24">
-        <h3 className="text-4xl font-extrabold text-slate-800">Scheduling</h3>
-
-        <div className="mt-6 space-y-5">
-          {items.map((it) => {
-            const Icon = it.icon;
-            const active = activeId === it.id;
-
-            return (
-              <a
-                key={it.id}
-                href={`#${it.id}`}
-                className={[
-                  "flex items-center gap-4 rounded-2xl bg-white px-6 py-6 shadow-sm ring-1 ring-slate-100",
-                  "hover:shadow-md transition",
-                  active ? "ring-2 ring-sky-300" : "",
-                ].join(" ")}
-              >
-                <div className="grid h-12 w-12 place-items-center rounded-xl bg-slate-50 text-slate-700">
-                  <Icon />
-                </div>
-                <div className="text-xl font-semibold text-slate-700">
-                  {it.label}
-                </div>
-              </a>
-            );
-          })}
+    <article id={feature.id} className={`scroll-mt-28 grid items-center gap-8 rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
+      <div>
+        <div className={`grid h-12 w-12 place-items-center rounded-2xl text-xl font-black ${iconTones[feature.tone]}`} aria-hidden="true">{feature.icon}</div>
+        <p className="mt-6 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Feature {feature.number}</p>
+        <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{feature.title}</h3>
+        <p className="mt-4 text-base leading-7 text-slate-600">{feature.description}</p>
+        <p className="mt-5 text-xs font-bold leading-6 text-slate-500">{feature.detail}</p>
+      </div>
+      <div className="rounded-2xl bg-slate-50 p-4 sm:p-6">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2">
+              <span className={`h-2.5 w-2.5 rounded-full ${feature.tone === "blue" ? "bg-blue-500" : feature.tone === "violet" ? "bg-violet-500" : feature.tone === "amber" ? "bg-amber-500" : "bg-emerald-500"}`} />
+              <span className="text-sm font-bold text-slate-800">StudyFlow</span>
+            </div>
+            <span className="text-xs font-medium text-slate-400">Your workspace</span>
+          </div>
+          <div className="mt-4 space-y-3">
+            {(feature.id === "plan"
+              ? ["Review biology notes", "Finish problem set", "Plan tomorrow"]
+              : feature.id === "organize"
+                ? ["Biology · High priority", "Problem set · Study", "Reading · Personal"]
+                : feature.id === "focus"
+                  ? ["Focused study session", "Stay with one task", "Take a short break"]
+                  : ["Tasks completed", "Study · 6 tasks", "Personal · 3 tasks"]
+            ).map((item, index) => (
+              <div key={item} className="flex items-center gap-3 rounded-lg border border-slate-100 px-3 py-3">
+                <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${index === 0 ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"}`}>
+                  {index === 0 ? "✓" : index + 1}
+                </span>
+                <span className="flex-1 text-sm font-medium text-slate-700">{item}</span>
+                <span className="h-2 w-2 rounded-full bg-slate-300" />
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div className={`h-full rounded-full ${feature.tone === "blue" ? "bg-blue-500" : feature.tone === "violet" ? "bg-violet-500" : feature.tone === "amber" ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${(feature.number.charCodeAt(1) - 48) * 18 + 10}%` }} />
+          </div>
         </div>
       </div>
-    </aside>
-  );
-}
-
-function Block({ flip, heading, body }) {
-  return (
-    <div className="grid grid-cols-1 items-center gap-10 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-100 md:grid-cols-2">
-      <div className={flip ? "md:order-2" : ""}>
-        <h3 className="text-4xl font-extrabold tracking-tight text-slate-800">
-          {heading}
-        </h3>
-        <p className="mt-4 text-lg leading-8 text-slate-600">{body}</p>
-        <div className="mt-6 h-px w-full bg-slate-100" />
-      </div>
-
-      {/* Image / mock screenshot placeholder */}
-      <div className={flip ? "md:order-1" : ""}>
-        <div className="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-sky-200 via-sky-100 to-white ring-1 ring-slate-200" />
-        <p className="mt-3 text-sm text-slate-400">
-          Replace this box with your screenshot/image.
-        </p>
-      </div>
-    </div>
+    </article>
   );
 }
 
 export default function Tour() {
-  const [activeId, setActiveId] = useState("scheduling");
-
-  // Highlight active section while scrolling
-  useEffect(() => {
-    const ids = SECTIONS.map((s) => s.id);
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-
-    if (!els.length) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        // pick the most visible entry
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-          )[0];
-        if (visible?.target?.id) setActiveId(visible.target.id);
-      },
-      {
-        root: null,
-        threshold: [0.2, 0.35, 0.5],
-        rootMargin: "-20% 0px -65% 0px",
-      },
-    );
-
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Top hero header like “Tour” */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h1 className="text-6xl font-extrabold tracking-tight text-slate-800">
-            Tour
-          </h1>
-        </div>
-      </section>
-
-      {/* Big title section */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-5xl font-extrabold leading-tight text-slate-800 md:text-6xl">
-            <span className="text-slate-800">How to use our</span>{" "}
-            <span className="text-blue-600">
-              daily school planner and schedule maker
+    <main className="bg-slate-50">
+      <section className="relative overflow-hidden bg-white">
+        <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(#bfdbfe_1px,transparent_1px)] [background-size:24px_24px]" />
+        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-24 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" /> A closer look at StudyFlow
             </span>
-          </h2>
-          <p className="mt-6 max-w-4xl text-lg text-slate-600">
-            When is that exam? Do I have any homework? Use your schedule, tasks,
-            and reminders to stay on top of everything.
-          </p>
+            <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-tight text-slate-950 sm:text-6xl">
+              From a busy calendar to a plan you can actually follow.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+              One simple workspace for your study tasks, schedule, focus sessions, and monthly progress.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/signup" className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700">Try StudyFlow</Link>
+              <Link to="/login" className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50">Log in</Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Main layout: left sticky sidebar + right content */}
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pb-24 lg:grid-cols-[360px_1fr]">
-        <Sidebar activeId={activeId} />
-
-        <div className="space-y-14">
-          {SECTIONS.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-28">
-              <h2 className="text-5xl font-extrabold text-slate-800">
-                {section.title}
-              </h2>
-
-              <div className="mt-8 space-y-10">
-                {section.blocks.map((b, idx) => (
-                  <Block
-                    key={b.heading}
-                    flip={idx % 2 === 1}
-                    heading={b.heading}
-                    body={b.body}
-                  />
-                ))}
-              </div>
-            </section>
+      <section className="mx-auto max-w-7xl space-y-5 px-5 py-12 sm:py-16 lg:px-8">
+        <div className="mb-8 flex flex-wrap gap-2" aria-label="Product features">
+          {features.map((feature) => (
+            <a key={feature.id} href={`#${feature.id}`} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-blue-200 hover:text-blue-700">
+              {feature.title.split(".")[0]}
+            </a>
           ))}
         </div>
-      </main>
+        {features.map((feature, index) => (
+          <FeatureCard key={feature.id} feature={feature} reverse={index % 2 === 1} />
+        ))}
+      </section>
 
-      {/* Floating back-to-top button */}
-      <a
-        href="#top"
-        onClick={(e) => {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
-        className="fixed bottom-6 right-6 grid h-14 w-14 place-items-center rounded-full bg-white shadow-lg ring-1 ring-slate-200 hover:bg-slate-50"
-        aria-label="Back to top"
-        title="Back to top"
-      >
-        ↑
-      </a>
-
-      {/* anchor target for top */}
-      <div id="top" />
-    </div>
-  );
-}
-
-function BookIcon() {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="text-slate-700"
-    >
-      <path d="M4 19a2 2 0 0 1 2-2h14" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M6 17V5a2 2 0 0 1 2-2h12v14"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
-function ListIcon() {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="text-slate-700"
-    >
-      <path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" strokeWidth="2" />
-      <path d="M3 6h1M3 12h1M3 18h1" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-function ClockIcon() {
-  return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="text-slate-700"
-    >
-      <path
-        d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10Z"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M12 6v6l4 2"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
+      <section className="bg-slate-950 px-5 py-16 text-center text-white sm:py-20">
+        <p className="text-sm font-bold text-blue-300">A little structure goes a long way</p>
+        <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">Make your next study session count.</h2>
+        <Link to="/signup" className="mt-7 inline-flex rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-400">
+          Get started for free
+        </Link>
+      </section>
+    </main>
   );
 }
